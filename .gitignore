@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# 运行期临时分片池（容器内挂卷，本地试跑产物不入库）
+spool/
+/tmp/
+
+# 编辑器 / 系统
+.DS_Store
+.idea/
+.vscode/

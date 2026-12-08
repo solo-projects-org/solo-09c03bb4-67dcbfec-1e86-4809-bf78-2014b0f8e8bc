@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  坏尾演示样本：文档在第二段 Unicode 文本中途被截断，
+  缺少 </Unicode></TextEquiv></TextRegion></Page></PcGts> 等闭合标签，
+  且 index=1 引用的 region-r2 正文区块从未完整出现。
+  客户端声明结束时，服务端必须报 XML_TRUNCATED（并附带 MISSING_BODY_REGION），
+  返回 preview_withdrawn=true，调用方据此撤回整页预览。
+-->
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15">
+  <Page imageFilename="page-bad-tail-002.png" imageWidth="1240" imageHeight="1754">
+    <ReadingOrder>
+      <OrderedGroup index="0">
+        <RegionRefIndexed index="0" regionRef="region-r1"/>
+        <RegionRefIndexed index="1" regionRef="region-r2"/>
+      </OrderedGroup>
+    </ReadingOrder>
+    <TextRegion id="region-r1" type="paragraph">
+      <TextEquiv>
+        <Unicode>第一段完整，已经可以在上传过程中核对。</Unicode>
+      </TextEquiv>
+    </TextRegion>
+    <TextRegion id="region-r2" type="paragraph">
+      <TextEquiv>
+        <Unicode>第二段的 OCR 文本传到一半，连接或文件在此截断：这是一段不完整的坏尾

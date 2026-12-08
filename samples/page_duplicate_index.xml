@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 重号样本：两个 RegionRefIndexed 都使用 index="0"，结束校验必须报 DUPLICATE_INDEX 并撤回预览。 -->
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15">
+  <Page imageFilename="page-dup-index.png" imageWidth="800" imageHeight="1200">
+    <ReadingOrder>
+      <OrderedGroup index="0">
+        <RegionRefIndexed index="0" regionRef="region-a"/>
+        <RegionRefIndexed index="0" regionRef="region-b"/>
+        <RegionRefIndexed index="1" regionRef="region-c"/>
+      </OrderedGroup>
+    </ReadingOrder>
+    <TextRegion id="region-a">
+      <TextEquiv><Unicode>重号样本 A（index 0 第一次）。</Unicode></TextEquiv>
+    </TextRegion>
+    <TextRegion id="region-b">
+      <TextEquiv><Unicode>重号样本 B（index 0 第二次，构成重号）。</Unicode></TextEquiv>
+    </TextRegion>
+    <TextRegion id="region-c">
+      <TextEquiv><Unicode>重号样本 C（index 1）。</Unicode></TextEquiv>
+    </TextRegion>
+  </Page>
+</PcGts>

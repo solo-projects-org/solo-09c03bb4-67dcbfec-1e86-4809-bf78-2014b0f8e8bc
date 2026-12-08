@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  乱序演示样本（单页 PAGE XML，UTF-8）。
+  朗读顺序由 RegionRefIndexed 的 index 决定（升序）：
+    index=0 -> region-a（第一段，文档中最后出现的 TextRegion）
+    index=1 -> region-b（第二段，文档中第二个出现的 TextRegion）
+    index=2 -> region-c（第三段，文档中第一个出现的 TextRegion）
+  因此按 scripts/make_chunks.py 的 semantic 策略切分上传时：
+    含 region-c 的分片先齐备 index=2 -> 等待；
+    含 region-b 的分片齐备 index=1 -> 仍等待 index=0；
+    含 region-a 的分片到达后缺口补齐 -> 当次回包一次性给出 [0,1,2] 连续段。
+-->
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15.xsd">
+  <Page imageFilename="page-shuffled-001.png" imageWidth="1240" imageHeight="1754">
+    <ReadingOrder>
+      <OrderedGroup index="0">
+        <RegionRefIndexed index="2" regionRef="region-c"/>
+        <RegionRefIndexed index="0" regionRef="region-a"/>
+        <RegionRefIndexed index="1" regionRef="region-b"/>
+      </OrderedGroup>
+    </ReadingOrder>
+    <TextRegion id="region-c" type="paragraph" custom-arrival="first-body">
+      <TextEquiv index="0" conf="0.97">
+        <Unicode>第三段（index=2）：这段正文在 XML 里最先出现，对应的朗读序号却最大，必须等 index 0、1 补齐后才能回传。</Unicode>
+      </TextEquiv>
+    </TextRegion>
+    <TextRegion id="region-b" type="paragraph" custom-arrival="second-body">
+      <TextEquiv index="0" conf="0.98">
+        <Unicode>第二段（index=1）：序号居中的正文先于第一段到达，此时服务端只能把它暂存在待发缓冲区里继续等待。</Unicode>
+      </TextEquiv>
+    </TextRegion>
+    <TextRegion id="region-a" type="paragraph" custom-arrival="last-body">
+      <TextEquiv index="0" conf="0.99">
+        <Unicode>第一段（index=0）：它最后到达；一旦引用与正文齐备，当次回包就会把新补齐的连续段 0、1、2 按朗读顺序一次性给出。符号 A&amp;B 与 &lt;标签&gt; 由 XML 实体还原。</Unicode>
+      </TextEquiv>
+    </TextRegion>
+  </Page>
+</PcGts>

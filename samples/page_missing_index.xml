@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 缺段样本：序号只有 0 和 2，缺少 index=1；结束校验必须报 INDEX_GAP（缺少 [1]）。 -->
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15">
+  <Page imageFilename="page-missing-index.png" imageWidth="800" imageHeight="1200">
+    <ReadingOrder>
+      <OrderedGroup index="0">
+        <RegionRefIndexed index="0" regionRef="region-a"/>
+        <RegionRefIndexed index="2" regionRef="region-c"/>
+      </OrderedGroup>
+    </ReadingOrder>
+    <TextRegion id="region-a">
+      <TextEquiv><Unicode>缺段样本：序号 0 的正文。</Unicode></TextEquiv>
+    </TextRegion>
+    <TextRegion id="region-c">
+      <TextEquiv><Unicode>缺段样本：序号 2 的正文，序号 1 整体缺失。</Unicode></TextEquiv>
+    </TextRegion>
+  </Page>
+</PcGts>

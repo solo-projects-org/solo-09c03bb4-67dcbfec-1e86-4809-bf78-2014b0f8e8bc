@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 引用失配样本：index=1 引用 region-missing，但 Page 中没有该 TextRegion。 -->
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15">
+  <Page imageFilename="page-ref-mismatch.png" imageWidth="800" imageHeight="1200">
+    <ReadingOrder>
+      <OrderedGroup index="0">
+        <RegionRefIndexed index="0" regionRef="region-a"/>
+        <RegionRefIndexed index="1" regionRef="region-missing"/>
+      </OrderedGroup>
+    </ReadingOrder>
+    <TextRegion id="region-a">
+      <TextEquiv><Unicode>引用失配样本：只有 region-a 的正文存在。</Unicode></TextEquiv>
+    </TextRegion>
+  </Page>
+</PcGts>

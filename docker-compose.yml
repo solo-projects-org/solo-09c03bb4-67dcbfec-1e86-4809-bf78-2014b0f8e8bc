@@ -1,0 +1,32 @@
+services:
+  page-ocr-reader:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: page-ocr-reader:1.0.0
+    container_name: page-ocr-reader
+    ports:
+      - "8000:8000"
+    environment:
+      # 单页 UTF-8 PAGE XML 分片接收与朗读顺序核对
+      PAGE_SPOOL_DIR: /data/spool
+      PAGE_SEGMENT_LIMIT_BYTES: "4096"      # 单段 4 KiB（UTF-8）
+      PAGE_PENDING_LIMIT_BYTES: "16384"     # 待发正文内存暂存 16 KiB（UTF-8）
+      PAGE_PORT: "8000"
+    volumes:
+      # 分片 XML 临时文件落盘池；服务退出时会话清理会删除本会话文件
+      - page_spool:/data/spool
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"
+      interval: 10s
+      timeout: 3s
+      start_period: 5s
+      retries: 5
+
+volumes:
+  page_spool:
